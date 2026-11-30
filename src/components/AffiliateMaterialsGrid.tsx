@@ -42,10 +42,15 @@ const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ product }) 
 
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
-          <div className="text-[11px] font-semibold text-[#1E3A8A]">
-            {product.category} · Amazon.es
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <span className="font-semibold text-[#1E3A8A] truncate">
+              {product.category}
+            </span>
+            <span className="font-mono-tabular font-bold text-slate-900 shrink-0">
+              {product.indicativePrice}
+            </span>
           </div>
-          <h4 className="mt-1 font-display text-sm font-bold leading-snug text-slate-900">
+          <h4 className="mt-1.5 font-display text-sm font-bold leading-snug text-slate-900">
             {product.title}
           </h4>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
@@ -53,10 +58,13 @@ const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ product }) 
           </p>
         </div>
 
-        <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E3A8A] group-hover:underline">
-          <span>{product.ctaLabel}</span>
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2.5 text-xs">
+          <span className="text-[11px] text-slate-500">Amazon.es</span>
+          <span className="inline-flex items-center gap-1 font-semibold text-[#1E3A8A] group-hover:underline">
+            <span>{product.ctaLabel}</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+        </div>
       </div>
     </a>
   );
@@ -68,8 +76,8 @@ interface AffiliateMaterialsGridProps {
 }
 
 export const AffiliateMaterialsGrid: React.FC<AffiliateMaterialsGridProps> = ({
-  heading = 'Temarios, libros de test y material recomendado C1',
-  subheading = 'Selección práctica para combinar con tus simulacros diarios',
+  heading = 'Equipamiento y libros más recomendados para estudiar (Amazon.es)',
+  subheading = 'Selección de productos superventas en tecnología de estudio, escritorio y temarios C1',
 }) => {
   return (
     <section
@@ -85,7 +93,7 @@ export const AffiliateMaterialsGrid: React.FC<AffiliateMaterialsGridProps> = ({
           <p className="mt-1 text-xs text-slate-600">{subheading}</p>
         </div>
         <span className="text-[11px] font-medium text-slate-500">
-          Amazon.es · Enlaces de afiliado
+          Precios orientativos · Enlaces a Amazon.es
         </span>
       </div>
 

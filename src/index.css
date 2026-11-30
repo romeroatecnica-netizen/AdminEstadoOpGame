@@ -41,8 +41,7 @@
 @media print {
   .no-print,
   header,
-  footer,
-  [data-ad-slot="medianet"] {
+  footer {
     display: none !important;
   }
 

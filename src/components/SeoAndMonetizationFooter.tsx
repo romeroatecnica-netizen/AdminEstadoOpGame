@@ -50,30 +50,8 @@ export const SeoAndMonetizationFooter: React.FC<SeoAndMonetizationFooterProps> =
 
   return (
     <div className="mt-12 space-y-10 border-t border-[#E2E8F0] pt-10 no-print">
-      {/*
-        =========================================================================
-        MEDIA.NET AD SLOT 1 (MID-PAGE)
-        Instrucciones de integración Media.net:
-        1. Inserta el script global de Media.net Contextual Ads en index.html (<head>)
-           con tu Publisher ID (cid) y Domain ID.
-        2. Reemplaza el contenido interior de #medianet-slot-mid con tu etiqueta
-           <div id="YOUR_MEDIANET_SLOT_ID_MID"></div> y llama a window._mNHandle.queue.
-        3. Mantén min-height: 110px para evitar Cumulative Layout Shift (CLS = 0).
-        =========================================================================
-      */}
-      <aside
-        id="medianet-slot-mid"
-        data-ad-slot="medianet"
-        aria-label="Espacio publicitario contextual"
-        className="mx-auto flex min-h-[110px] w-full max-w-5xl flex-col items-center justify-center rounded-xl border border-dashed border-[#E2E8F0] bg-white px-4 py-4 text-center"
-      >
-        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-          Publicidad · Espacio reservado Media.net (Slot Intermedio · min-height 110px)
-        </span>
-        <p className="mt-1 text-xs text-slate-500">
-          Contenedor preconfigurado libre de CLS para anuncios contextuales educativos.
-        </p>
-      </aside>
+      {/* Recommended Study & Productivity Products (Amazon.es tag=bastelar-21) */}
+      <AffiliateMaterialsGrid />
 
       {/* SEO Long-Tail Guide: 6 Blocks + Penalty Calculator + FAQ */}
       <section aria-labelledby="seo-guia-c1" className="space-y-8">
@@ -261,31 +239,7 @@ export const SeoAndMonetizationFooter: React.FC<SeoAndMonetizationFooterProps> =
           </div>
         </div>
 
-        {/* Recommended Study Materials with Product Thumbnails (Amazon.es tag=bastelar-21) */}
-        <AffiliateMaterialsGrid />
       </section>
-
-      {/*
-        =========================================================================
-        MEDIA.NET AD SLOT 2 (FOOTER)
-        Instrucciones de integración Media.net:
-        Reemplaza el contenido interno por tu etiqueta de anuncio Media.net
-        para el pie de página (ej. 728x90 / 970x90 responsive).
-        =========================================================================
-      */}
-      <aside
-        id="medianet-slot-footer"
-        data-ad-slot="medianet"
-        aria-label="Espacio publicitario inferior"
-        className="mx-auto flex min-h-[110px] w-full max-w-5xl flex-col items-center justify-center rounded-xl border border-dashed border-[#E2E8F0] bg-white px-4 py-4 text-center"
-      >
-        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-          Publicidad · Espacio reservado Media.net (Slot Inferior · min-height 110px)
-        </span>
-        <p className="mt-1 text-xs text-slate-500">
-          Oculto automáticamente durante simulacros activos y en la vista de impresión.
-        </p>
-      </aside>
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-6 pb-8 text-xs text-slate-500">
         <div>
