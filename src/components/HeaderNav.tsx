@@ -29,6 +29,7 @@ interface HeaderNavProps {
 const NAV_ITEMS: { id: AppMode; label: string }[] = [
   { id: 'ruta', label: 'Ruta C1' },
   { id: 'simulacro', label: 'Simulacro INAP' },
+  { id: 'duelo', label: 'Duelo 1v1' },
   { id: 'generador', label: 'Generador' },
   { id: 'clinica', label: 'Clínica Fallos' },
   { id: 'temario', label: 'Temario C1' },

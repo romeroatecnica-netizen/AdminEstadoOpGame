@@ -19,6 +19,11 @@ const MODE_SEO_META: Record<AppMode, { title: string; description: string }> = {
     description:
       'Realiza simulacros oficiales del Cuerpo General Administrativo del Estado (C1) con penalización real 1/3, supuestos prácticos A/B y calculadora estratégica de riesgo.',
   },
+  duelo: {
+    title: 'Duelo Multijugador 1v1 en Tiempo Real — AdminEstadoOpGame C1',
+    description:
+      'Compite en tiempo real 1 contra 1 con otro opositor mediante sala P2P (WebRTC) con código de 5 letras o enlace directo de WhatsApp y penalización INAP -1/3.',
+  },
   generador: {
     title: 'Generador de Plazos Ley 39/2015, Gasto y Excel — AdminEstadoOpGame C1',
     description:

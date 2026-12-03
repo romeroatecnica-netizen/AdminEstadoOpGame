@@ -3,6 +3,7 @@ export type BlockId = 1 | 2 | 3 | 4 | 5 | 6;
 export type AppMode =
   | 'ruta'
   | 'simulacro'
+  | 'duelo'
   | 'generador'
   | 'clinica'
   | 'temario';

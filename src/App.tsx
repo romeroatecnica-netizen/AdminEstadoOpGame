@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ClinicaFallosView } from './components/ClinicaFallosView';
+import { DueloMultiplayerView } from './components/DueloMultiplayerView';
 import { GeneradorParametricoView } from './components/GeneradorParametricoView';
 import { HeaderNav } from './components/HeaderNav';
 import { RutaDuolingoView } from './components/RutaDuolingoView';
@@ -7,6 +8,7 @@ import { SeoAndMonetizationFooter } from './components/SeoAndMonetizationFooter'
 import { SimulacroInapView } from './components/SimulacroInapView';
 import { TemarioBancoView } from './components/TemarioBancoView';
 import { syncDocumentSeo } from './config/seo';
+import { parseRoomCodeFromHash } from './engine/peerDuel';
 import {
   EMBEDDED_CASE_STUDIES,
   EMBEDDED_QUESTIONS,
@@ -36,7 +38,12 @@ import {
 } from './types';
 
 export default function App() {
-  const [mode, setMode] = useState<AppMode>('ruta');
+  const [initialRoomCode, setInitialRoomCode] = useState<string | null>(() =>
+    parseRoomCodeFromHash()
+  );
+  const [mode, setMode] = useState<AppMode>(() =>
+    parseRoomCodeFromHash() ? 'duelo' : 'ruta'
+  );
   const [progress, setProgress] = useState<UserProgress>(() => loadUserProgress());
   const [externalQuestions, setExternalQuestions] = useState<Question[]>([]);
   const [externalCases, setExternalCases] = useState<CaseStudy[]>([]);
@@ -50,6 +57,19 @@ export default function App() {
   const [incomingChallenge, setIncomingChallenge] =
     useState<SharedChallenge | null>(() => decodeChallengeFromUrl());
   const [sessionSeed] = useState<number>(() => Date.now() % 900000 + 100000);
+
+  // Listen to #room=ABCDE hash changes so Player 2 lands directly in Duelo 1v1
+  useEffect(() => {
+    const onHashChange = () => {
+      const code = parseRoomCodeFromHash();
+      if (code) {
+        setInitialRoomCode(code);
+        setMode('duelo');
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   // Persist user progress automatically
   useEffect(() => {
@@ -303,6 +323,16 @@ export default function App() {
             challengeCutoff={incomingChallenge?.cutoff}
             onExamActiveChange={setIsExamActive}
             onFinishExam={handleFinishExam}
+          />
+        )}
+
+        {mode === 'duelo' && (
+          <DueloMultiplayerView
+            allQuestions={allQuestions}
+            initialRoomCode={initialRoomCode}
+            onAttemptQuestion={handleAttemptQuestion}
+            onDuelFinishedXp={handleXpGain}
+            onDuelActiveChange={setIsExamActive}
           />
         )}
 
